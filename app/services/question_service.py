@@ -53,7 +53,7 @@ async def deactivate_question(session: AsyncSession, question_id: int):
     if question is None:
         return False
 
-    question.isActive = False
+    question.is_active = False
 
     await session.commit()
 

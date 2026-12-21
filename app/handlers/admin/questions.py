@@ -235,7 +235,7 @@ async def questions_list(
 
     await callback.answer()
 
-@router.callback_query(F.data.startsswith("question:off:"))
+@router.callback_query(F.data.startswith("question:off:"))
 async def question_deactivate_handler(
     callback: CallbackQuery
 ):
