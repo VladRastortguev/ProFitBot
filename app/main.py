@@ -11,7 +11,16 @@ from app.database.engine import (
 
 from app.middlewares.user_middleware import UserMiddleware
 
-from app.handlers.user import start, questionnaire
+from app.handlers.user import (
+    start, 
+    questionnaire, 
+    profile,
+    profile_setup,
+    profile_edit,
+    measurements,
+    profile_delete
+)
+
 from app.handlers.admin import panel, questions
 
 async def main():
@@ -24,6 +33,11 @@ async def main():
     dp.message.outer_middleware(UserMiddleware())
     dp.callback_query.outer_middleware(UserMiddleware())
 
+    dp.include_router(profile_delete.router)
+    dp.include_router(measurements.router)
+    dp.include_router(profile_edit.router)
+    dp.include_router(profile_setup.router)
+    dp.include_router(profile.router)
     dp.include_router(questionnaire.router)
     dp.include_router(start.router)
     
